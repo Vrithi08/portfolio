@@ -27,13 +27,13 @@ export function ProjectsSection() {
     },
     {
       id: 3,
-      title: "Phishing Detection System",
-      category: "Data Structures",
-      description: "A Python-based detection system employing Trie and Graph structures for keyword and URL analysis, with automated threat categorization and priority-based reporting.",
-      image: "/projects/phishing.png",
-      tags: ["Python", "Trie", "Graph Theory", "ML", "+2"],
-      demoUrl: "https://github.com/Vrithi08",
-      githubUrl: "https://github.com/Vrithi08",
+      title: "Peerly",
+      category: "Mobile App",
+      description: "A real-time campus collaboration platform featuring challenges, peer learning, and live leaderboards.",
+      image: "/projects/peerly.png",
+      tags: ["Spring Boot", "React Native", "WebSockets", "JWT", "+1"],
+      demoUrl: "",
+      githubUrl: "https://github.com/Vrithi08/peerly",
     }
   ]
 
@@ -106,15 +106,17 @@ export function ProjectsSection() {
                 </div>
 
                 {/* Action Buttons */}
-                <div className="grid grid-cols-2 gap-4 mt-auto">
-                  <a
-                    href={project.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center py-3.5 px-4 bg-foreground text-background hover:bg-foreground/90 rounded-2xl text-xs font-black transition-all shadow-xl active:scale-95"
-                  >
-                    Live Demo
-                  </a>
+                <div className={`grid ${project.demoUrl ? 'grid-cols-2' : 'grid-cols-1'} gap-4 mt-auto`}>
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-center py-3.5 px-4 bg-foreground text-background hover:bg-foreground/90 rounded-2xl text-xs font-black transition-all shadow-xl active:scale-95"
+                    >
+                      Live Demo
+                    </a>
+                  )}
                   <a
                     href={project.githubUrl}
                     target="_blank"
