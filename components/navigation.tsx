@@ -19,15 +19,13 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
     setMounted(true)
   }, [])
 
-  // Navigation items for easy customization
   const navItems = ["home", "about", "education", "projects", "contact"]
 
   const handleNavClick = (item: string) => {
     setIsMenuOpen(false)
-    // Smooth scroll to section
     const element = document.getElementById(item)
     if (element) {
-      const offset = 80 // Adjust for nav height
+      const offset = 80
       const bodyRect = document.body.getBoundingClientRect().top
       const elementRect = element.getBoundingClientRect().top
       const elementPosition = elementRect - bodyRect
@@ -40,71 +38,71 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
     }
   }
 
-  if (!mounted) {
-    return null
-  }
+  if (!mounted) return null
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-20">
+        <div className="flex justify-between items-center h-24">
+          
           {/* Logo/Brand */}
           <motion.button
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             onClick={() => handleNavClick("home")}
-            className="text-2xl font-black text-accent hover:opacity-80 transition-opacity tracking-tight"
+            className="text-xl font-black hover:opacity-80 transition-opacity tracking-tighter uppercase"
           >
-            VRITHIKA K M<span className="text-foreground">.</span>
+            VRITHIKA K M<span className="text-accent">.</span>
           </motion.button>
 
           {/* Desktop Navigation Menu */}
-          <div className="hidden md:flex gap-1 items-center">
+          <div className="hidden md:flex flex-1 justify-center items-center gap-6">
             {navItems.map((item) => (
               <button
                 key={item}
                 onClick={() => handleNavClick(item)}
-                className={`relative px-4 py-2 capitalize transition-colors font-semibold text-sm ${
+                className={`relative uppercase tracking-widest transition-colors font-bold text-[11px] ${
                   activeSection === item ? "text-accent" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {item}
-                {activeSection === item && (
-                  <motion.span
-                    layoutId="activeSection"
-                    className="absolute inset-0 bg-accent/10 rounded-full -z-10"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                  />
-                )}
               </button>
             ))}
-            
-            <div className="w-px h-6 bg-border mx-2" />
+          </div>
+
+          {/* Right Section */}
+          <div className="hidden md:flex items-center gap-4">
+            <button
+              onClick={() => handleNavClick("contact")}
+              className="px-6 py-2.5 bg-foreground text-background hover:bg-foreground/90 rounded-full text-[10px] font-black transition-all active:scale-95 flex items-center gap-2 uppercase tracking-widest"
+            >
+              Let's Talk <span className="text-base font-normal leading-none">↗</span>
+            </button>
             
             <button
               onClick={toggleTheme}
-              className="p-2.5 rounded-xl hover:bg-secondary transition-colors text-muted-foreground hover:text-foreground"
+              className="p-2 rounded-full border border-border hover:bg-secondary transition-colors text-muted-foreground hover:text-foreground flex items-center justify-center h-[36px] w-[36px]"
               aria-label="Toggle theme"
             >
-              {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+              {theme === "light" ? <Moon size={14} /> : <Sun size={14} />}
             </button>
           </div>
 
           {/* Mobile Menu Button and Theme Toggle */}
-          <div className="md:hidden flex items-center gap-2">
+          <div className="md:hidden flex items-center gap-3">
             <button
               onClick={toggleTheme}
-              className="p-2.5 rounded-xl hover:bg-secondary transition-colors"
+              className="p-2 rounded-full border border-border hover:bg-secondary transition-colors"
               aria-label="Toggle theme"
             >
-              {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
+              {theme === "light" ? <Moon size={16} /> : <Sun size={16} />}
             </button>
             <button 
-              className="p-2.5 rounded-xl hover:bg-secondary transition-colors" 
+              className="p-2 rounded-full border border-border hover:bg-secondary transition-colors" 
               onClick={() => setIsMenuOpen(!isMenuOpen)} 
               aria-label="Toggle menu"
             >
-              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
@@ -122,19 +120,20 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
                 <button
                   key={item}
                   onClick={() => handleNavClick(item)}
-                  className={`relative capitalize text-left px-4 py-3 rounded-xl transition-all font-bold ${
-                    activeSection === item ? "text-accent" : "text-muted-foreground"
+                  className={`relative uppercase tracking-widest text-left px-4 py-3 rounded-xl transition-all font-bold text-xs ${
+                    activeSection === item ? "text-accent bg-accent/5" : "text-muted-foreground"
                   }`}
                 >
                   <span className="relative z-10">{item}</span>
-                  {activeSection === item && (
-                    <motion.div
-                      layoutId="activeSectionMobile"
-                      className="absolute inset-0 bg-accent/10 border-l-4 border-accent"
-                    />
-                  )}
                 </button>
               ))}
+              
+              <button
+                onClick={() => handleNavClick("contact")}
+                className="mt-4 px-6 py-4 bg-foreground text-background rounded-full text-xs font-black flex items-center justify-between uppercase tracking-widest w-full"
+              >
+                Let's Talk <span className="text-lg leading-none">↗</span>
+              </button>
             </motion.div>
           )}
         </AnimatePresence>

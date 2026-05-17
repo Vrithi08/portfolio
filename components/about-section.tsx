@@ -1,107 +1,43 @@
-// About section with bio and skills display
-// Update the bio text and skills list with your own information
-
 "use client"
 
 import { motion } from "framer-motion"
+import { Play } from "lucide-react"
 
 export function AboutSection() {
-  const skills = [
-    {
-      category: "Programming",
-      items: [
-        { name: "Python", level: 73 },
-        { name: "Java", level: 85 },
-      ],
-    },
-    {
-      category: "Machine Learning",
-      items: [
-        { name: "NumPy", level: 70 },
-        { name: "Pandas", level: 75 },
-      ],
-    },
-    {
-      category: "Core & Security",
-      items: [
-        { name: "Cryptography Basics", level: 83 },
-      ],
-    },
-  ];
-
   return (
-    <section id="about" className="py-20 px-4 bg-card/50">
-      <div className="max-w-4xl mx-auto">
-        <motion.h2
+    <section id="about" className="py-24 px-4 bg-background relative overflow-hidden">
+      <div className="max-w-6xl mx-auto flex flex-col items-center">
+        
+        {/* Centered Large Text */}
+        <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-4xl font-bold mb-12"
+          transition={{ duration: 0.8 }}
+          className="text-center mb-16"
         >
-          About Me
-        </motion.h2>
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-medium leading-[1.3] text-foreground tracking-tight max-w-4xl mx-auto">
+            I am a passionate Computer Science Engineering student interested in cybersecurity, data analysis, and application development, aiming to build <span className="font-bold text-muted-foreground/50">secure and efficient solutions</span> for real-world problems. I believe in writing <span className="font-bold text-muted-foreground/50">clean code and continuously learning new technologies.</span>
+          </h2>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12">
-          {/* Bio Section */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              I am a passionate Computer Science Engineering student interested in cybersecurity, data analysis, and application development,
-              aiming to build secure and efficient solutions for real-world problems.
-            </p>
-            <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-              I enjoy writing clean and efficient code while continuously learning new technologies.
-              I am particularly interested in cybersecurity, data-driven solutions, and building user-friendly
-              applications that solve real-world problems.
-            </p>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              When I’m not programming, I enjoy exploring innovative tech ideas and working on small projects,
-              including analyzing real-world datasets to derive meaningful insights.
-            </p>
-          </motion.div>
-
-          {/* Skills Section with Progress Bars */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-          >
-            <h3 className="text-2xl font-semibold mb-8">Skills & Expertise</h3>
-            <div className="space-y-8">
-              {skills.map((skillGroup) => (
-                <div key={skillGroup.category}>
-                  <h4 className="font-semibold text-accent mb-4">{skillGroup.category}</h4>
-                  <div className="space-y-3">
-                    {skillGroup.items.map((skill) => (
-                      <div key={skill.name}>
-                        <div className="flex justify-between mb-1">
-                          <span className="text-sm font-medium">{skill.name}</span>
-                          <span className="text-sm text-muted-foreground">{skill.level}%</span>
-                        </div>
-                        {/* Progress Bar */}
-                        <div className="w-full bg-card border border-border rounded-full h-2">
-                          <motion.div
-                            initial={{ width: 0 }}
-                            whileInView={{ width: `${skill.level}%` }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 1, ease: "easeOut", delay: 0.6 }}
-                            className="bg-gradient-to-r from-accent to-accent/60 h-2 rounded-full"
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
+        {/* Large Media / Video Placeholder similar to the image */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="w-full relative rounded-[2rem] overflow-hidden aspect-[16/9] md:aspect-[21/9] bg-gradient-to-tr from-accent via-purple-500 to-orange-500 shadow-2xl flex items-center justify-center group cursor-pointer"
+        >
+          {/* Subtle pattern or texture overlay could go here */}
+          <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-500" />
+          
+          {/* Play Button */}
+          <div className="relative z-10 w-20 h-20 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30 group-hover:scale-110 transition-transform duration-500 shadow-xl">
+            <Play className="w-8 h-8 text-white ml-2" fill="white" />
+          </div>
+        </motion.div>
+        
       </div>
     </section>
   )

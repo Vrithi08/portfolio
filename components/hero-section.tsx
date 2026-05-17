@@ -5,74 +5,68 @@ import { motion } from "framer-motion"
 
 export function HeroSection() {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center px-4 py-20 bg-background overflow-hidden">
-      <div className="max-w-5xl mx-auto w-full">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+    <section id="home" className="min-h-screen flex items-center justify-center px-4 pt-32 pb-20 bg-background overflow-hidden relative">
+      {/* Optional subtle gradient background like in the image */}
+      <div className="absolute top-0 left-0 w-full h-[600px] bg-gradient-to-br from-accent/5 via-background to-background -z-10 blur-3xl opacity-50" />
+      
+      <div className="max-w-7xl mx-auto w-full">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
           {/* Left side - Text content */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
+            className="flex flex-col justify-center max-w-xl mx-auto md:mx-0"
           >
-            <p className="text-accent font-semibold mb-2">Hi, I'm Vrithika K M</p>
-            <h1 className="text-5xl md:text-6xl font-bold mb-6 text-balance leading-tight">
-              Computer Science Student
-            </h1>
-            <p className="text-lg text-muted-foreground mb-8 text-balance max-w-lg">
-              I am a Computer Science Engineering student interested in building efficient and secure applications,
-              focusing on clean code and intuitive design.
+            <p className="text-sm font-bold uppercase tracking-widest mb-6 flex items-center gap-2">
+              <span className="font-semibold text-foreground">HI 👋, I'm Vrithika K M</span>
+              <span className="w-8 h-[2px] bg-foreground inline-block"></span>
             </p>
-
-            {/* Location and stats */}
-            <div className="flex gap-8 mb-10 flex-wrap">
-              <div className="flex flex-col">
-                <p className="text-muted-foreground text-sm uppercase tracking-wider mb-1">Location</p>
-                <p className="font-semibold text-lg">Coimbatore, Tamil Nadu</p>
-              </div>
-              <div className="flex flex-col">
-                <p className="text-muted-foreground text-sm uppercase tracking-wider mb-1">Status</p>
-                <p className="font-semibold text-lg">Undergraduate Student</p>
-              </div>
-            </div>
+            
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black mb-6 leading-[1.1] tracking-tight">
+              Computer Science &<br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-[#00f2fe]">
+                Software Engineering
+              </span><br />
+              Student
+            </h1>
+            
+            <p className="text-lg text-muted-foreground mb-10 font-medium max-w-md">
+              Focused on building efficient and secure applications, clean code and intuitive design.
+            </p>
 
             {/* Call-to-Action Buttons */}
             <div className="flex gap-4 flex-wrap">
               <a
                 href="#projects"
-                className="px-8 py-4 bg-accent text-background rounded-xl hover:bg-accent/90 transition-all hover:scale-105 active:scale-95 font-bold shadow-lg shadow-accent/20"
+                className="px-8 py-3.5 bg-foreground text-background hover:bg-foreground/90 rounded-full text-[11px] uppercase tracking-widest font-black transition-all shadow-xl active:scale-95 flex items-center gap-2"
               >
-                View My Work
+                Explore My Work <span className="text-base font-normal leading-none">↗</span>
               </a>
               <a
-                href="#contact"
-                className="px-8 py-4 border border-border rounded-xl hover:border-accent hover:text-accent transition-all hover:bg-accent/5 font-bold"
+                href="/resume.pdf"
+                className="px-8 py-3.5 border-2 border-border rounded-full hover:border-foreground hover:bg-secondary text-foreground uppercase tracking-widest text-[11px] font-black transition-all flex items-center gap-2"
               >
-                Get In Touch
+                Download CV <span className="text-base font-normal leading-none">→</span>
               </a>
             </div>
           </motion.div>
 
           {/* Right side - Profile image */}
           <motion.div
-            className="flex justify-center"
-            initial={{ opacity: 0, scale: 0.8, rotate: 5 }}
-            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            className="flex justify-center md:justify-end items-end relative h-full mt-12 md:mt-0"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
           >
-            <div className="relative group">
-              {/* Decorative background element */}
-              <div className="absolute -inset-4 bg-gradient-to-tr from-accent to-accent/20 rounded-[2rem] blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-500" />
-              
-              <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-[3rem] overflow-hidden shadow-2xl border-4 border-background ring-1 ring-border">
-                <Image
-                  src="/profile.jpg"
-                  alt="Vrithika K M"
-                  width={400}
-                  height={400}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  priority
-                />
-              </div>
+            <div className="relative w-full max-w-[450px] aspect-[4/5] mx-auto md:mx-0">
+              <Image
+                src="/profile.jpg"
+                alt="Vrithika K M"
+                fill
+                className="object-cover object-top rounded-3xl z-10 drop-shadow-2xl"
+                priority
+              />
             </div>
           </motion.div>
         </div>
