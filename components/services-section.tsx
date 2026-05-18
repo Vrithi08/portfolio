@@ -1,24 +1,24 @@
 "use client"
 
-import { Shield, Brain, BarChart3 } from "lucide-react"
+import { Brain, BarChart3, Lightbulb } from "lucide-react"
 import { motion } from "framer-motion"
 
 export function ServicesSection() {
   const services = [
     {
-      icon: Shield,
-      title: "Cybersecurity",
-      description: "Interested in network security, cryptography, and building secure software architectures.",
-    },
-    {
       icon: Brain,
       title: "Machine Learning",
-      description: "Exploring predictive modeling, neural networks, and developing data-driven AI solutions.",
+      description: "Exploring predictive models and learning how data can be used to build intelligent systems and automate decision-making.",
     },
     {
       icon: BarChart3,
-      title: "Data Analytics",
-      description: "Analyzing complex datasets using Python, Pandas, and NumPy to derive meaningful insights.",
+      title: "Data Analysis",
+      description: "Working with data to uncover patterns, analyze trends, and derive meaningful insights using Python and analytical tools.",
+    },
+    {
+      icon: Lightbulb,
+      title: "Problem Solving",
+      description: "Focused on structured thinking, breaking down complex problems, and building clean, logical solutions.",
     },
   ]
 
@@ -51,9 +51,9 @@ export function ServicesSection() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-4xl font-bold mb-4">What I Do</h2>
+          <h2 className="text-4xl font-bold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">My Focus Areas</h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            I offer comprehensive development services across mobile and web platforms
+            A snapshot of the areas I’m currently exploring and building in
           </p>
         </motion.div>
 
@@ -71,12 +71,12 @@ export function ServicesSection() {
                 key={index}
                 variants={itemVariants}
                 whileHover={{ y: -10, scale: 1.02 }}
-                className="p-8 bg-background rounded-2xl border border-border hover:border-accent transition-colors shadow-lg shadow-transparent hover:shadow-accent/5 cursor-default group"
+                className="p-8 bg-background rounded-2xl border border-border hover:border-blue-500 transition-colors shadow-lg shadow-transparent hover:shadow-blue-500/5 cursor-default group"
               >
-                <div className="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors">
-                  <Icon className="w-8 h-8 text-accent" />
+                <div className="w-16 h-16 bg-blue-500/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors">
+                  <Icon className="w-8 h-8 text-blue-500" />
                 </div>
-                <h3 className="text-xl font-bold mb-3 group-hover:text-accent transition-colors">{service.title}</h3>
+                <h3 className="text-xl font-bold mb-3 group-hover:text-blue-500 transition-colors">{service.title}</h3>
                 <p className="text-muted-foreground leading-relaxed">{service.description}</p>
               </motion.div>
             )
