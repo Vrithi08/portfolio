@@ -8,6 +8,7 @@ import { ServicesSection } from "@/components/services-section"
 import { TechnologiesSection } from "@/components/technologies-section"
 import { ProjectsSection } from "@/components/projects-section"
 import { AboutSection } from "@/components/about-section"
+import { JourneySection } from "@/components/journey-section"
 import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
 
@@ -32,7 +33,7 @@ export default function Portfolio() {
     const observer = new IntersectionObserver(observerCallback, observerOptions)
     
     // Observe all sections
-    const sections = ["home", "about", "education", "services", "technologies", "projects", "contact"]
+    const sections = ["home", "about", "journey", "education", "services", "technologies", "projects", "contact"]
     sections.forEach((id) => {
       const element = document.getElementById(id)
       if (element) observer.observe(element)
@@ -53,6 +54,9 @@ export default function Portfolio() {
 
         {/* About Section */}
         <AboutSection />
+
+        {/* Journey Section */}
+        <JourneySection />
 
         {/* Education Section */}
         <EducationSection />
